@@ -43,9 +43,9 @@ Silabus dan contoh adalah konten internal produk, bukan silabus resmi atau repli
 
 - **Next.js 14** (App Router) + **TypeScript**
 - **Tailwind CSS** (design token light/dark via CSS variables)
-- **Framer Motion** (animasi halus)
+- **Framer Motion** (dimuat malas) + CSS scroll timeline untuk landing
 - **Zustand** (state ringan, persisted)
-- **Recharts** (skill radar & weekly chart)
+- **SVG/CSS charts** (skill radar & weekly chart, tanpa library)
 - **next-themes** (light/dark/system mode)
 - **lucide-react** (ikon)
 - Font: **Manrope** (heading), **Atkinson Hyperlegible** (body), **JetBrains Mono** (rumus)

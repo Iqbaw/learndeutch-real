@@ -3,13 +3,13 @@ import { Logo } from "@/components/ui/logo";
 
 export function MarketingFooter() {
   return (
-    <footer className="border-t border-border bg-card">
-      <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
+    <footer className="lp-footer">
+      <div className="lp-wrap">
         <div className="flex flex-col gap-8 md:flex-row md:justify-between">
           <div className="max-w-sm">
             <div className="flex items-center gap-2.5">
               <Logo className="h-10 w-10" />
-              <span className="font-heading text-base font-extrabold text-ink">
+              <span className="font-heading text-base font-extrabold ">
                 Deutsch Lernen in 30 Tagen
               </span>
             </div>
@@ -53,7 +53,7 @@ export function MarketingFooter() {
           <p>
             © {new Date().getFullYear()} Deutsch Lernen in 30 Tagen. Program belajar internal.
             Untuk kebutuhan resmi visa, studi, atau kerja, gunakan ujian resmi yang diakui
-            (Goethe/telc).
+            (Goethe/telc). Foto dari Pexels.
           </p>
         </div>
       </div>

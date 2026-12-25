@@ -7,7 +7,7 @@ import { ArrowRight, UserRound, ShieldCheck, ArrowLeft } from "lucide-react";
 import { useAppStore, useHydrated } from "@/lib/store";
 import { Logo } from "@/components/ui/logo";
 import { CTAButton } from "@/components/ui/cta-button";
-import { LanguagePostcard } from "@/components/ui/language-postcard";
+import { Photo } from "@/components/ui/photo";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -26,7 +26,7 @@ export default function LoginPage() {
     router.replace("/dashboard");
   }
   return <main className="entry-page">
-    <aside className="entry-editorial"><div className="editorial-brand"><Logo className="h-12 w-12" /><b>Deutsch 30</b></div><div><span className="eyebrow">WILLKOMMEN ZURÜCK</span><h2>Perjalanan hebat,<br />dimulai dari halo.</h2><p>Ruang kecil untuk mimpi besarmu.<br />Bahasa Jerman, satu hari pada satu waktu.</p><LanguagePostcard /></div><span className="editorial-foot">Belajar dengan ritmemu sendiri.</span></aside>
+    <aside className="entry-editorial"><Photo name="gleis" alt="" sizes="50vw" /><div className="editorial-brand"><Logo className="h-12 w-12" /><b>Deutsch 30</b></div><div className="editorial-copy"><h2>Perjalanan hebat,<br />dimulai dari halo.</h2><p>Ruang kecil untuk mimpi besarmu.<br />Bahasa Jerman, satu hari pada satu waktu.</p></div><span className="editorial-foot">Belajar dengan ritmemu sendiri.</span></aside>
     <div className="entry-panel login-panel">
       <header className="entry-header"><Link href="/onboarding" aria-label="Kembali ke onboarding" className="back-control"><ArrowLeft size={20} /></Link><span className="text-sm text-muted">Deutsch 30</span></header>
       <div className="login-content"><Logo className="login-logo" /><span className="eyebrow">RUANG BELAJARMU MENUNGGU</span><h1>Hallo, kamu.<br /><span>Senang bertemu lagi.</span></h1><p className="entry-description">Satu langkah lebih dekat ke bahasa Jerman.</p>

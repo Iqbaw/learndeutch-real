@@ -6,7 +6,7 @@ Mobile is an application, with first-visit onboarding, a login/guest choice, the
 The existing Next.js application already supplies Manrope, Atkinson Hyperlegible, Lucide, Framer Motion, accessible CTA primitives, real lessons and Zustand persistence. Preserve those resources and the yellow/red brand. The missing service is remote authentication. The repository skills' referenced `references/` directories are absent; use their available entrypoints and inspect live references directly.
 
 ## Design read
-Warm, confident, lightly playful. Moderate visual variance, low motion intensity, low mobile information density, distinctive learning object. Use butter yellow, charcoal and warm paper, with a pale sage speaking surface. The signature object is a language postcard: `Hallo!`, a translation, and a small German tricolor. Real learning content is the visual material; no decorative stock photography or 3D dependency is needed.
+Warm, confident, lightly playful. Moderate visual variance in the app, high variance on the desktop landing, low mobile information density, distinctive learning object. Use butter yellow, charcoal and warm paper, with a pale sage speaking surface. The signature object is a language postcard: `Hallo!`, a translation, and a small German tricolor. Real learning content stays the main visual material. Photography supports the journey concept described below; no 3D dependency is needed.
 
 Type: retain Manrope headings and readable Atkinson body. App headings 24–30px, body 15–16px, labels 12px. Only the greeting on the onboarding postcard is display size; it is the actual German word being introduced. Form controls and key mobile targets are at least 44px. Forms use 16px inputs to avoid mobile browser zoom. Panels 20–28px, controls 14–16px, navigation active states pill-shaped. Avoid rendering every metric as a separate card.
 
@@ -23,6 +23,25 @@ Type: retain Manrope headings and readable Atkinson body. App headings 24–30px
 - Safe areas and dynamic viewport height; allow vertical overflow for keyboard, zoom and short screens rather than clipping content.
 - 160ms press feedback and 250ms directional step transitions; reduced-motion setting disables spatial transitions.
 - Validate first visit, returning visit, guest persistence, navigation, small phone and desktop, and production build.
+
+## Landing: 30 days as a train journey
+
+Berlin transit yellow is already the brand yellow, so the landing treats the sprint as a line: departure board (daily themes), verb-second game (wagons swap, the verb stays in seat two), a pinned line map from A1 to C2, a station clock for the lesson flow, and a ticket for the free start. The same train marks progress on the dashboard. Barlow Condensed is station signage only (`--font-sign`), loaded on `/` alone.
+
+Phones do not see the landing; `EntryGate` still sends them to onboarding, login or the dashboard. The landing CSS nevertheless has rules below 768px, so that decision can change without a redesign.
+
+### Motion budget
+- Prefer CSS. Scroll effects use `animation-timeline` inside `@supports` and `prefers-reduced-motion: no-preference`; without support the page is complete and static. Never leave content hidden waiting for script.
+- One IntersectionObserver (`motion-root.tsx`) handles reveals. Animate only transform, opacity, clip-path and small flex/grid changes.
+- Ancestors of a view timeline or sticky element use `overflow: clip`, not `hidden`.
+- Framer Motion only through `m` inside `MotionProvider` (LazyMotion, strict). Importing `motion` throws there and brings the full bundle back.
+- Charts are plain SVG/CSS. Do not add a chart library for them.
+
+### Photography
+Files live in `public/photos` as AVIF with a WebP fallback, in several widths, rendered through `components/ui/photo.tsx`. All are from Pexels (free commercial use, attribution not required): tram 417023, ubahn 1255149, gleis 18759058, kuliah 7972533, ausbildung 3846269, keseharian 40407949, jembatan 22799943. People in photos are illustrations of a goal, never presented as users or testimonials. Figures shown as sample progress are labelled as samples.
+
+### Article colours
+der is blue, die is pink ("merah muda"), das is green, in tokens and in lesson text alike.
 
 ## Vocabulary learning surface
 

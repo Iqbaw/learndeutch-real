@@ -96,7 +96,7 @@ export const methodPillars = [
   },
   {
     title: "Der Die Das Memory System",
-    description: "Artikel diberi warna: der biru, die ungu, das hijau. Bukan hafalan brutal, tapi pola visual.",
+    description: "Artikel diberi warna: der biru, die merah muda, das hijau. Bukan hafalan brutal, tapi pola visual.",
     icon: "palette",
   },
   {
