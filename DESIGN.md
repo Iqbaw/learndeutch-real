@@ -1,7 +1,7 @@
 # Deutsch 30 — a small daily ritual
 
 ## Requirement and direction
-Mobile is an application, with first-visit onboarding, a login/guest choice, then a compact learning home. Returning guest profiles retain their progress. Desktop keeps a public landing page and receives the same warmer, more deliberate application system. No fabricated progress or account functionality.
+Mobile is an application once someone has started: new visitors meet the landing, then onboarding, a login/guest choice, then a compact learning home. Returning guest profiles retain their progress. Desktop has the same public landing page and receives the same warmer, more deliberate application system. No fabricated progress or account functionality.
 
 The existing Next.js application already supplies Manrope, Atkinson Hyperlegible, Lucide, Framer Motion, accessible CTA primitives, real lessons and Zustand persistence. Preserve those resources and the yellow/red brand. The missing service is remote authentication. The repository skills' referenced `references/` directories are absent; use their available entrypoints and inspect live references directly.
 
@@ -28,7 +28,7 @@ Type: retain Manrope headings and readable Atkinson body. App headings 24–30px
 
 Berlin transit yellow is already the brand yellow, so the landing treats the sprint as a line: departure board (daily themes), verb-second game (wagons swap, the verb stays in seat two), a pinned line map from A1 to C2, a station clock for the lesson flow, and a ticket for the free start. The same train marks progress on the dashboard. Barlow Condensed is station signage only (`--font-sign`), loaded on `/` alone.
 
-Phones do not see the landing; `EntryGate` still sends them to onboarding, login or the dashboard. The landing CSS nevertheless has rules below 768px, so that decision can change without a redesign.
+On phones, new visitors see the landing too. Anyone with a profile or a finished intro, and the installed app, goes straight to the dashboard, login or onboarding. An inline script on `/` decides this before first paint (`data-enter-app`), so the landing never flashes; `EntryGate` does the navigation.
 
 ### Motion budget
 - Prefer CSS. Scroll effects use `animation-timeline` inside `@supports` and `prefers-reduced-motion: no-preference`; without support the page is complete and static. Never leave content hidden waiting for script.

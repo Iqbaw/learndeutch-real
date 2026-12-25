@@ -327,6 +327,20 @@ button.car:hover { background: #423a18; }
       .line-track h3 { font-size: 21px; }
       .line-track p, .line-subs { font-size: 15px; }
     }
+    @media (max-width: 767px) {
+      .lp-line { height: 380vh; }
+      .line-stick { height: 100svh; min-height: 520px; }
+    }
+    @media (max-width: 767px) and (max-height: 700px) {
+      .line-stick { padding-top: 80px; }
+      .line-stick .lp-head h2 { font-size: 26px; }
+      .line-view { padding-top: 74px; }
+      .line-view .line-train { width: 170px; top: 28px; }
+      .line-track li { padding-top: 22px; }
+      .line-track .line-level { font-size: 72px; }
+      .line-track h3 { margin-top: 8px; font-size: 19px; }
+      .line-subs { margin-top: 10px; padding-top: 10px; }
+    }
     .line-track { animation: travel linear both; animation-timeline: --line; animation-range: contain 0% contain 100%; }
   }
 }
@@ -354,16 +368,53 @@ button.car:hover { background: #423a18; }
   .lp-nav-links a { padding-inline: 8px; font-size: 14px; }
   .lp-nav-links a::after { left: 8px; right: 8px; }
 }
+.landing-gate { display: none; }
 @media (max-width: 767px) {
+  html[data-enter-app] .landing { display: none; }
+  html[data-enter-app] .landing-gate { display: block; }
+
   .lp-wrap, .lp-hero-inner, .lp-statement p { width: calc(100% - 40px); }
+  .lp-head > p { margin-top: 14px; font-size: 17px; }
+  .lp-nav { top: 10px; }
+  .lp-nav-bar { width: calc(100% - 24px); height: 58px; padding-right: 7px; }
   .lp-nav-links, .lp-nav-login { display: none; }
+
+  .lp-hero-inner { padding: 104px 0 28px; gap: 28px; }
+  .lp-hero-media::after { background: linear-gradient(180deg, rgb(20 19 15 / .12) 0, rgb(20 19 15 / .62) 34%, rgb(20 19 15 / .8) 60%, rgb(20 19 15 / .95) 100%); }
   .lp-hero h1 { font-size: 11.4vw; }
-  .flow-grid { grid-template-columns: 1fr; } .flow-side { position: static; }
-  .method-grid { display: flex; flex-direction: column; }
-  .goal-panels { flex-direction: column; height: 720px; }
-  .car { min-width: calc(50% - 5px); }
-  .proof > div { grid-template-columns: 1fr; gap: 10px; } .proof-d { grid-column: 1; }
-  .ticket { grid-template-columns: 1fr; } .ticket-main { border-radius: 18px 18px 0 0; mask: none; } .ticket-stub { border-left: 0; border-top: 2px dashed #211d0c; border-radius: 0 0 18px 18px; }
+  .lp-hero-sub { margin-top: 16px; }
+  .lp-hero-cta { margin-top: 22px; gap: 10px; }
+  .lp-hero-cta .lp-btn { flex: 1 1 auto; height: 54px; padding: 0 18px; }
+  .board { padding: 14px; }
+
+  .lp-statement { padding: 96px 0; }
+  .verb-game { margin-top: 66px; }
+  .car { min-width: calc(50% - 5px); padding: 20px 18px 18px; }
+
+  .method-grid { display: flex; flex-direction: column; margin-top: 36px; }
+  .tool-demo { height: 200px; }
+
+  /* No hover on touch: every goal shows its sentence. */
+  .goal-panels { flex-direction: column; height: auto; margin-top: 36px; }
+  .goal-panel, .goal-panel:first-child { flex: none; height: 330px; }
+  .goal-copy { padding: 20px; }
+  .goal-more { grid-template-rows: 1fr !important; opacity: 1 !important; }
+  .goal-more b { padding-top: 8px; font-size: 18px; }
+
+  /* The last station stops at the left margin instead of running past it. */
+  .line-track { padding: 0 calc(100vw - 320px) 0 20px; }
+  .line-track li { width: 300px; padding-right: 32px; }
+  .line-level { font-size: 96px; }
+  .line-train { left: 34px; width: 210px; top: 58px; }
+
+  .flow-grid { grid-template-columns: 1fr; }
+  .flow-side { position: static; }
+  .proof > div { grid-template-columns: 1fr; gap: 10px; }
+  .proof-d { grid-column: 1; }
+  .ticket-photo { height: 300px; }
+  .ticket { grid-template-columns: 1fr; }
+  .ticket-main { border-radius: 18px 18px 0 0; mask: none; }
+  .ticket-stub { border-left: 0; border-top: 2px dashed #211d0c; border-radius: 0 0 18px 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .swap-slot s { opacity: 0; } 
