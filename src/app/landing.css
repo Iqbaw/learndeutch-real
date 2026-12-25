@@ -335,9 +335,9 @@ button.car:hover { background: #423a18; }
       .line-stick { padding-top: 80px; }
       .line-stick .lp-head h2 { font-size: 26px; }
       .line-view { padding-top: 74px; }
-      .line-train { width: 170px; top: 24px; }
+      .line-view .line-train { width: 170px; top: 28px; }
       .line-track li { padding-top: 22px; }
-      .line-level { font-size: 72px; }
+      .line-track .line-level { font-size: 72px; }
       .line-track h3 { margin-top: 8px; font-size: 19px; }
       .line-subs { margin-top: 10px; padding-top: 10px; }
     }
