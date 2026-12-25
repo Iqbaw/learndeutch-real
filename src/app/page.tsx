@@ -72,21 +72,24 @@ function CorrectionLine() {
   );
 }
 
+// Runs before first paint. Keep the conditions in step with EntryGate.
+const enterAppScript = `try{var s=(JSON.parse(localStorage.getItem("deutsch30-store")||"{}")).state||{};if(s.profile||s.introCompleted||matchMedia("(display-mode: standalone)").matches)document.documentElement.setAttribute("data-enter-app","")}catch(e){}`;
+
 export default function LandingPage() {
-  // The landing is hidden below 768px, so phones must not download the hero.
   preload("/photos/tram-1600.webp", {
     as: "image", type: "image/avif", imageSrcSet: photoSrcSet("tram", "avif"), imageSizes: "100vw",
-    media: "(min-width: 768px)", fetchPriority: "high",
+    fetchPriority: "high",
   } as Parameters<typeof preload>[1]);
 
   return (
     <>
-      {/* Phones open the app itself; see DESIGN.md. */}
-      <div className="md:hidden">
+      {/* On phones, returning learners go straight to the app; see DESIGN.md. */}
+      <script dangerouslySetInnerHTML={{ __html: enterAppScript }} />
+      <div className="landing-gate">
         <EntryGate />
       </div>
 
-      <div className={`landing hidden md:block ${sign.variable}`}>
+      <div className={`landing ${sign.variable}`}>
         <MotionRoot />
         <MarketingNav />
 
