@@ -76,7 +76,7 @@ const a1Notes: LevelNotes = {
       color: "warning",
       cue: "Artikel: der / die / das",
       notes: [
-        "**der** = maskulin (warna biru), **die** = feminin (ungu), **das** = netral (hijau).",
+        "**der** = maskulin (warna biru), **die** = feminin (merah muda), **das** = netral (hijau).",
         "Jamak selalu **die**.",
         "Trik: **selalu hafalkan kata benda bersama artikelnya** (bukan 'Tisch' tapi 'der Tisch').",
       ],
@@ -115,7 +115,7 @@ const a1Notes: LevelNotes = {
     },
   ],
   tips: [
-    "Warnai artikel: der = biru, die = ungu, das = hijau. Otak lebih cepat ingat lewat warna.",
+    "Warnai artikel: der = biru, die = merah muda, das = hijau. Otak lebih cepat ingat lewat warna.",
     "Verba = kursi nomor 2. Kalau ada keterangan di depan, subjek pindah ke belakang verba.",
     "Hafalkan kata benda + artikel + bentuk jamak sekaligus sejak hari pertama.",
     "Latih angka 1–100 dengan menyebut nomor HP & harga belanja.",

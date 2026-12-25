@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { Volume2 } from "lucide-react";
 import { useTextToSpeech } from "@/lib/speech";
 import { cn } from "@/lib/utils";

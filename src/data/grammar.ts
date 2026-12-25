@@ -126,13 +126,13 @@ export const grammarTopics: GrammarTopic[] = [
     id: "der-die-das",
     title: "Der Die Das (artikel)",
     simpleExplanation:
-      "Setiap kata benda punya gender: der (maskulin/biru), die (feminin/ungu), das (netral/hijau). Hafalkan artikel bersama katanya.",
+      "Setiap kata benda punya gender: der (maskulin/biru), die (feminin/merah muda), das (netral/hijau). Hafalkan artikel bersama katanya.",
     formula: "der = maskulin · die = feminin · das = netral",
     correct: "der Tisch, die Frau, das Kind",
     wrong: "das Tisch",
     whyWrong: "Tisch itu maskulin, jadi artikelnya 'der', bukan 'das'.",
     realLife: "Wajib untuk hampir semua kata benda yang kamu pelajari.",
-    mnemonic: "Beri warna: der biru, die ungu, das hijau.",
+    mnemonic: "Beri warna: der biru, die merah muda, das hijau.",
     level: "A1.1",
     icon: "palette",
     quiz: {

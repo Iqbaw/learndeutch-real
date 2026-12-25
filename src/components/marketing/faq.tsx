@@ -1,8 +1,4 @@
-"use client";
-
-import { useState } from "react";
-import { ChevronDown } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { Plus } from "lucide-react";
 
 const faqs = [
   {
@@ -31,37 +27,20 @@ const faqs = [
   },
 ];
 
+/** Native disclosure: works without JavaScript and only one answer stays open at a time. */
 export function FAQ() {
-  const [open, setOpen] = useState<number | null>(0);
-
   return (
-    <div className="mx-auto max-w-3xl divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">
-      {faqs.map((f, i) => {
-        const isOpen = open === i;
-        return (
-          <div key={i}>
-            <button
-              type="button"
-              onClick={() => setOpen(isOpen ? null : i)}
-              className="flex w-full items-center justify-between gap-3 px-5 py-4 text-left focusable"
-              aria-expanded={isOpen}
-            >
-              <span className="font-heading font-bold text-ink">{f.q}</span>
-              <ChevronDown
-                className={cn(
-                  "h-5 w-5 shrink-0 text-muted transition-transform",
-                  isOpen && "rotate-180"
-                )}
-              />
-            </button>
-            {isOpen && (
-              <p className="px-5 pb-4 text-sm leading-relaxed text-muted animate-fade-up">
-                {f.a}
-              </p>
-            )}
-          </div>
-        );
-      })}
+    <div className="faq">
+      {faqs.map((f, i) => (
+        // React 18's types predate the exclusive-accordion `name` attribute.
+        <details key={f.q} {...{ name: "faq" }} open={i === 0} data-reveal>
+          <summary>
+            <span>{f.q}</span>
+            <Plus size={22} aria-hidden="true" />
+          </summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
     </div>
   );
 }

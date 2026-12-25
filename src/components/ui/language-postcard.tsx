@@ -1,8 +1,9 @@
 import { ArrowUpRight, AudioLines } from "lucide-react";
+import { Photo } from "./photo";
 
 export function LanguagePostcard({ compact = false }: { compact?: boolean }) {
   return <div className={`language-scene ${compact ? "is-compact" : ""}`} aria-hidden="true">
-    <div className="postcard-back" />
+    <div className="postcard-back"><Photo name="jembatan" alt="" sizes="340px" /></div>
     <div className="language-postcard">
       <div className="postcard-top"><span>DEUTSCH, TAG FÜR TAG</span><span className="german-flag"><i /><i /><i /></span></div>
       <span className="postcard-word">Hallo<span>!</span></span>

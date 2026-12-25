@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope, Atkinson_Hyperlegible, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import "./motion.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SoundProvider } from "@/components/sound-provider";
 
@@ -21,6 +22,7 @@ const mono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
   display: "swap",
+  preload: false, // formula blocks only
 });
 
 export const metadata: Metadata = {
